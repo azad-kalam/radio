@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>সুর-তরঙ্গ</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=VT323&family=Hind+Siliguri:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div
+      class="container py-5 d-flex justify-content-center align-items-center min-vh-100"
+    >
+      <div class="radio-cabinet shadow-lg">
+        <div
+          class="d-flex justify-content-between align-items-center mb-3 px-2"
+        >
+          <div class="brand-plate">
+            <span class="fw-bold">রবিউল মারিয়াম</span
+            ><span class="fw-bold ms-3">সুর-তরঙ্গ</span>
+            <small class="d-block text-uppercase tracking-widest"
+              >Dhaka • Vintage Receiver</small
+            >
+          </div>
+          <div class="power-status d-flex align-items-center gap-2">
+            <span class="status-label">POWER</span>
+            <div id="powerLed" class="led-indicator off"></div>
+          </div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-5">
+            <div
+              class="speaker-grille d-flex flex-column justify-content-center align-items-center position-relative"
+            >
+              <div class="speaker-cone" id="speakerCone"></div>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="dial-glass" id="dialGlass">
+              <div
+                class="station-display d-flex justify-content-between align-items-start mb-2"
+              >
+                <div>
+                  <div id="stationName" class="station-title">POWER OFF</div>
+                  <div id="stationMeta" class="station-meta">
+                    Turn power switch ON to tune
+                  </div>
+                </div>
+                <div id="freqDisplay" class="freq-badge">88.0 MHz</div>
+              </div>
+              <div class="analog-scale-container position-relative my-3">
+                <div class="scale-line band-fm">
+                  <span class="band-label">FM</span>
+                  <div class="ticks"></div>
+                  <div class="numbers d-flex justify-content-between">
+                    <span>88</span><span>92</span><span>96</span><span>100</span
+                    ><span>104</span><span>108</span>
+                  </div>
+                </div>
+                <div class="scale-line band-am mt-2">
+                  <span class="band-label">AM</span>
+                  <div class="ticks"></div>
+                  <div class="numbers d-flex justify-content-between">
+                    <span>530</span><span>700</span><span>900</span
+                    ><span>1100</span><span>1400</span><span>1600</span>
+                  </div>
+                </div>
+                <div class="tuning-needle" id="tuningNeedle"></div>
+              </div>
+              <input
+                type="range"
+                class="form-range vintage-slider"
+                id="tunerSlider"
+                min="0"
+                max="100"
+                value="0"
+                disabled
+              />
+
+              <div
+                class="d-flex justify-content-between align-items-center mt-2"
+              >
+                <div class="signal-meter">
+                  <small class="me-1">SIGNAL:</small>
+                  <span class="bar" id="sig1"></span>
+                  <span class="bar" id="sig2"></span>
+                  <span class="bar" id="sig3"></span>
+                  <span class="bar" id="sig4"></span>
+                  <span class="bar" id="sig5"></span>
+                </div>
+                <div id="channelCount" class="small text-warning">
+                  Loading channels...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-panel row g-3 align-items-center text-center">
+          <div class="col-4 col-md-3 d-flex justify-content-around">
+            <div class="switch-group">
+              <button
+                id="powerBtn"
+                class="brass-toggle-btn"
+                title="Power On/Off"
+              >
+                <i class="fa-solid fa-power-off"></i>
+              </button>
+              <div class="knob-label mt-1">POWER</div>
+            </div>
+            <div class="switch-group">
+              <button
+                id="bandBtn"
+                class="brass-toggle-btn band-btn"
+                title="Toggle FM/AM"
+              >
+                <span id="bandText">FM</span>
+              </button>
+              <div class="knob-label mt-1">BAND</div>
+            </div>
+          </div>
+          <div class="col-4 col-md-3">
+            <div class="knob-container">
+              <div class="rotary-knob" id="volumeKnob">
+                <div class="knob-marker"></div>
+              </div>
+              <input
+                type="range"
+                class="form-range mt-2 knob-range"
+                id="volumeSlider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.7"
+              />
+              <div class="knob-label">
+                VOLUME (<span id="volPercent">70%</span>)
+              </div>
+            </div>
+          </div>
+          <div class="col-4 col-md-3">
+            <div class="btn-group vintage-btn-group" role="group">
+              <button
+                type="button"
+                class="btn btn-sm brass-action-btn"
+                id="prevBtn"
+                disabled
+              >
+                <i class="fa-solid fa-backward-step"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm brass-action-btn"
+                id="refreshBtn"
+                title="Reload API Channels"
+              >
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm brass-action-btn"
+                id="nextBtn"
+                disabled
+              >
+                <i class="fa-solid fa-forward-step"></i>
+              </button>
+            </div>
+            <div class="knob-label mt-2">SEEK / SYNC</div>
+          </div>
+          <div class="col-12 col-md-3">
+            <button
+              class="btn w-100 preset-drawer-btn"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#channelListDrawer"
+            >
+              <i class="fa-solid fa-list-ul me-1"></i> STATIONS (<span
+                id="totalBadge"
+                >0</span
+              >)
+            </button>
+          </div>
+        </div>
+
+        <small
+          class="text-success d-flex justify-content-center align-items-center p-0 mt-2 tracking-widest"
+        >
+          Made by: Molla Precision Audio Industries Ltd.
+        </small>
+
+        <div class="collapse mt-3" id="channelListDrawer">
+          <div class="station-drawer-body p-3">
+            <div class="row g-2 mb-2">
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  id="stationSearch"
+                  class="form-control form-control-sm vintage-input"
+                  placeholder="Search Bangladeshi radio stations (e.g., Betar, Foorti, Today)..."
+                />
+              </div>
+              <div class="col-md-4">
+                <select
+                  id="tagFilter"
+                  class="form-select form-select-sm vintage-input"
+                >
+                  <option value="">All Categories</option>
+                  <option value="news">News / Talk</option>
+                  <option value="music">Music / Hits</option>
+                  <option value="islamic">Islamic</option>
+                  <option value="folk">Folk / Bangla</option>
+                </select>
+              </div>
+            </div>
+            <div class="station-grid" id="stationListContainer">v></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="radioAudio" crossorigin="anonymous"></audio>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/index.js"></script>
+  </body>
+</html>

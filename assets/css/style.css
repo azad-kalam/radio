@@ -1,0 +1,390 @@
+:root {
+  --wood-dark: #2c1810;
+  --wood-mid: #4a2c1d;
+  --wood-light: #6e412c;
+  --brass: #d4af37;
+  --brass-dark: #9c7c1c;
+  --dial-off: #1e1c18;
+  --dial-glow: #ffbe55;
+  --needle-red: #ff3b30;
+}
+
+body {
+  color: #f0e6d2;
+  font-family: "Hind Siliguri", sans-serif;
+  min-height: 100vh;
+}
+
+.radio-cabinet {
+  width: 100%;
+  max-width: 880px;
+  background: linear-gradient(145deg, var(--wood-mid), var(--wood-dark));
+  border: 8px solid #3a2116;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    inset 0 2px 6px rgba(255, 255, 255, 0.15),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.brand-plate {
+  background: linear-gradient(180deg, #e5c158, #a6821c);
+  color: #1f1308;
+  padding: 5px 18px;
+  border-radius: 4px;
+  border: 1px solid #594309;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+.brand-title {
+  font-family: "Cinzel", "Hind Siliguri", serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+}
+.tracking-widest {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  color: var(--brass);
+  letter-spacing: 1px;
+}
+.led-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #1a110b;
+  transition: all 0.3s ease;
+}
+.led-indicator.off {
+  background: #3d1212;
+}
+.led-indicator.on {
+  background: #ff453a;
+  box-shadow:
+    0 0 12px #ff453a,
+    0 0 20px #ff9500;
+}
+
+.speaker-grille {
+  height: 225px;
+  background-color: #2b2118;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.12) 0px,
+      rgba(212, 175, 55, 0.12) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.5) 0px,
+      rgba(0, 0, 0, 0.5) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  border: 6px solid #1a0f0a;
+  border-radius: 12px;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+.speaker-cone {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c1917 20%, #0a0908 75%);
+  opacity: 0.65;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+  transition: transform 0.1s ease;
+}
+.speaker-cone.vibrating {
+  animation: pulseCone 0.6s infinite alternate;
+}
+@keyframes pulseCone {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+.dial-glass {
+  height: 225px;
+  background: var(--dial-off);
+  border: 6px solid #1a0f0a;
+  border-radius: 12px;
+  padding: 15px 18px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.5s ease;
+  position: relative;
+}
+.dial-glass.lit {
+  background: radial-gradient(circle at center, #3b2a14 0%, #1c1308 90%);
+  box-shadow:
+    inset 0 0 40px rgba(255, 190, 85, 0.35),
+    0 0 15px rgba(255, 190, 85, 0.15);
+}
+.station-title {
+  font-family: "VT323", monospace;
+  font-size: 1.55rem;
+  color: #777;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.dial-glass.lit .station-title {
+  color: #ffd57a;
+  text-shadow: 0 0 8px rgba(255, 190, 85, 0.6);
+}
+.station-meta {
+  font-size: 0.75rem;
+  color: #666;
+}
+.dial-glass.lit .station-meta {
+  color: #d6b67c;
+}
+.freq-badge {
+  font-family: "VT323", monospace;
+  font-size: 1.3rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #444;
+  color: #777;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.dial-glass.lit .freq-badge {
+  border-color: var(--dial-glow);
+  color: var(--dial-glow);
+  box-shadow: 0 0 8px rgba(255, 190, 85, 0.3);
+}
+
+/* Analog Scale & Needle */
+.analog-scale-container {
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.scale-line {
+  position: relative;
+  padding-left: 28px;
+}
+.band-label {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #a38858;
+}
+.ticks {
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    to right,
+    #d6b67c 0,
+    #d6b67c 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  opacity: 0.4;
+}
+.dial-glass.lit .ticks {
+  opacity: 0.85;
+}
+.numbers span {
+  font-size: 0.65rem;
+  color: #887755;
+  font-family: monospace;
+}
+.dial-glass.lit .numbers span {
+  color: #ffdfa0;
+}
+
+.tuning-needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 28px;
+  width: 3px;
+  background: var(--needle-red);
+  box-shadow: 0 0 8px var(--needle-red);
+  transition: left 0.25s ease-out;
+  pointer-events: none;
+}
+
+.vintage-slider {
+  height: 6px;
+}
+.vintage-slider::-webkit-slider-thumb {
+  background: var(--brass);
+  border: 1px solid #000;
+}
+
+.signal-meter .bar {
+  display: inline-block;
+  width: 4px;
+  background: #333;
+  margin-right: 2px;
+  border-radius: 1px;
+}
+#sig1 {
+  height: 5px;
+}
+#sig2 {
+  height: 8px;
+}
+#sig3 {
+  height: 11px;
+}
+#sig4 {
+  height: 14px;
+}
+#sig5 {
+  height: 17px;
+}
+.signal-meter .bar.active {
+  background: #4cd964;
+  box-shadow: 0 0 5px #4cd964;
+}
+
+.control-panel {
+  background: linear-gradient(180deg, #1b110c, #2b1b12);
+  border: 2px solid #140b07;
+  border-radius: 12px;
+  padding: 15px 10px;
+}
+.brass-toggle-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f2d57e, #8f6f19);
+  border: 3px solid #2b1a0e;
+  color: #1c1208;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s;
+}
+.brass-toggle-btn:active {
+  transform: scale(0.93);
+}
+.brass-toggle-btn.active {
+  background: radial-gradient(circle at 30% 30%, #ff8a65, #b71c1c);
+  color: #fff;
+}
+.knob-label {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: #c7a96c;
+  font-weight: 600;
+}
+
+.rotary-knob {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #3d3530, #12100f);
+  border: 3px solid var(--brass);
+  position: relative;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.7);
+  transform: rotate(40deg);
+}
+.knob-marker {
+  width: 4px;
+  height: 12px;
+  background: var(--brass);
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.knob-range {
+  height: 4px;
+  max-width: 110px;
+}
+
+.brass-action-btn {
+  background: linear-gradient(180deg, #d4af37, #8f6f19);
+  color: #1c1208;
+  border: 1px solid #3a260a;
+  font-weight: bold;
+}
+.brass-action-btn:hover:not(:disabled) {
+  background: #f0d068;
+}
+.preset-drawer-btn {
+  background: #3d2417;
+  border: 1px solid var(--brass);
+  color: var(--brass);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.preset-drawer-btn:hover {
+  background: var(--brass);
+  color: #1c1208;
+}
+
+.station-drawer-body {
+  background: #1a110b;
+  border: 1px solid #5c3d28;
+  border-radius: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.vintage-input {
+  background: #2b1d14;
+  border: 1px solid #755336;
+  color: #f0e6d2;
+}
+.vintage-input:focus {
+  background: #362419;
+  color: #fff;
+  border-color: var(--brass);
+  box-shadow: none;
+}
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.station-card {
+  background: #291b12;
+  border: 1px solid #4a3121;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.station-card:hover {
+  border-color: var(--brass);
+  background: #3a2619;
+}
+.station-card.active {
+  border-color: #ffbe55;
+  background: #472e1c;
+  box-shadow: 0 0 8px rgba(255, 190, 85, 0.3);
+}
+.station-card-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f7e6c4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.station-card-tag {
+  font-size: 0.68rem;
+  color: #b8986c;
+}
